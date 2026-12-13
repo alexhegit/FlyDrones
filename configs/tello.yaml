@@ -6,11 +6,11 @@ vision:
   flow_gain: 2.0          # 720p Tello video is noisier than the simulator
   loom_gain: 6.0
 safety:
-  max_throttle: 0.5
-  max_yaw: 0.5
-  max_forward: 0.3
+  max_throttle: 0.3   # 首飞保守值，飞完改回 0.5
+  max_yaw: 0.4        # 首飞收紧偏航
+  max_forward: 0.2    # 首飞收紧前冲
   min_alt_m: 0.4
-  max_alt_m: 1.8
+  max_alt_m: 1.5      # 首飞压低天花板
   min_battery_pct: 25
 decoder:
   cruise: 0.0             # set e.g. 0.2 to let the fly cruise forward; looming brakes it
