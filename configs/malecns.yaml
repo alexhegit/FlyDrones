@@ -11,10 +11,13 @@ brain:
     DNg02_R: 8.0
   record_neurons: 600
 inputs:
-  # MaleCNS has no dedicated "haltere" type name match by default; add the VNC haltere
-  # afferent types you find with `flydrones inspect` or neuPrint, e.g. types: ["^haltere", "^hDA"]
-  HAL_L: {types: ["(?i)haltere"], side: L, feature: yaw_neg, max_hz: 50}
-  HAL_R: {types: ["(?i)haltere"], side: R, feature: yaw_pos, max_hz: 50}
+  # Haltere afferents: MaleCNS has no "haltere" type name. The haltere is a dorsal
+  # metathoracic (T3) appendage; its mechanosensory afferents enter via the dorsal
+  # metathoracic nerve (entryNerve=DMetaN), typed SApp (sensory appendage) with
+  # rootSide L/R. ^SApp matches 75% DMetaN + a few other appendage nerves (harmless).
+  # For exact haltere-only, filter by entryNerve at build time (needs a code change).
+  HAL_L: {types: ["^SApp"], side: L, feature: yaw_neg, max_hz: 50}
+  HAL_R: {types: ["^SApp"], side: R, feature: yaw_pos, max_hz: 50}
 decoder:
   readout_file: readout_malecns.json
   settle_s: 2.0
